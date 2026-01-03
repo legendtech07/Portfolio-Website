@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Portfolio Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--primary-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 3px;
+        }
+        
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero {
+            padding: 150px 0 80px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            margin-top: 80px;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            padding-bottom: 120px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--secondary-color);
+            font-size: 36px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .skill {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .portfolio-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .portfolio-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .portfolio-item:hover .portfolio-img img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-info {
+            padding: 20px;
+        }
+        
+        .portfolio-info h3 {
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .randomize-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .randomize-btn:hover {
+            transform: rotate(90deg);
+        }
+        
+        .layout-indicator {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+        }
+        
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero {
+                clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            }
+            
+            .layout-indicator {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Layout indicator -->
+    <div class="layout-indicator" id="layoutIndicator">Layout: <span id="layoutType">Creative</span></div>
+    
+    <!-- Randomize button -->
+    <button class="randomize-btn" id="randomizeBtn">
+        <i class="fas fa-random"></i>
+    </button>
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Port<span>folio</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1 id="heroTitle">Creative Designer & Developer</h1>
+            <p id="heroSubtitle">I create beautiful, functional digital experiences that bring ideas to life and solve real-world problems.</p>
+            <a href="#portfolio" class="btn" id="heroBtn">View My Work</a>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-img">
+                    <img id="profileImage" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Profile">
+                </div>
+                <div class="about-text">
+                    <h3 id="aboutName">Alex Morgan</h3>
+                    <p id="aboutText">I'm a passionate designer and developer with over 8 years of experience creating digital products. My expertise includes UI/UX design, front-end development, and brand identity. I love turning complex problems into simple, beautiful designs.</p>
+                    <p id="aboutText2">When I'm not coding or designing, you can find me hiking, taking photographs, or exploring new coffee shops.</p>
+                    
+                    <div class="skills" id="skillsContainer">
+                        <span class="skill">UI/UX Design</span>
+                        <span class="skill">Front-end Development</span>
+                        <span class="skill">Brand Identity</span>
+                        <span class="skill">Responsive Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Portfolio Section -->
+    <section class="section" id="portfolio" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">My Portfolio</h2>
+            <div class="portfolio-grid" id="portfolioGrid">
+                <!-- Portfolio items will be generated here -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="form-control" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="currentYear"></span> Random Portfolio. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-dribbble"></i></a>
+            </div>
+            <p id="footerText">Designed with creativity and code</p>
+        </div>
+    </footer>
+    
+    <script>
+        // DOM Elements
+        const randomizeBtn = document.getElementById('randomizeBtn');
+        const layoutIndicator = document.getElementById('layoutType');
+        const root = document.documentElement;
+        
+        // Data for random generation
+        const data = {
+            names: ['Alex Morgan', 'Taylor Reed', 'Jordan Casey', 'Morgan Blake', 'Casey Riley', 'Riley Jordan'],
+            titles: ['Creative Designer & Developer', 'Digital Experience Creator', 'UI/UX Designer & Developer', 'Full Stack Designer', 'Visual Problem Solver'],
+            subtitles: [
+                'I create beautiful, functional digital experiences that bring ideas to life and solve real-world problems.',
+                'Passionate about blending design and technology to create meaningful user experiences.',
+                'Transforming complex problems into simple, intuitive, and beautiful designs.',
+                'Building digital experiences that are both aesthetically pleasing and highly functional.',
+                'Creating innovative solutions at the intersection of design and technology.'
+            ],
+            aboutTexts: [
+                "I'm a passionate designer and developer with over 8 years of experience creating digital products. My expertise includes UI/UX design, front-end development, and brand identity.",
+                "With a background in both design and development, I bridge the gap between aesthetics and functionality. I've worked with startups and established companies alike.",
+                "My journey in digital design started over a decade ago. Since then, I've helped numerous clients establish their online presence through thoughtful design.",
+                "As a multidisciplinary creator, I approach each project with a fresh perspective, ensuring the final product not only looks great but also performs exceptionally."
+            ],
+            aboutTexts2: [
+                "When I'm not coding or designing, you can find me hiking, taking photographs, or exploring new coffee shops.",
+                "Outside of work, I enjoy photography, traveling, and experimenting with new technologies in my personal projects.",
+                "In my free time, I contribute to open-source projects, write about design, and mentor aspiring designers and developers.",
+                "I'm an avid learner who's always exploring new design trends, development frameworks, and creative tools."
+            ],
+            skills: [
+                ['UI/UX Design', 'Front-end Development', 'Brand Identity', 'Responsive Design', 'Prototyping', 'User Research'],
+                ['Web Design', 'JavaScript', 'React', 'Figma', 'Adobe Creative Suite', 'Motion Design'],
+                ['HTML/CSS', 'Vue.js', 'Wireframing', 'Visual Design', 'Design Systems', 'Accessibility'],
+                ['Product Design', 'Node.js', 'Illustration', 'Animation', '3D Modeling', 'AR/VR']
+            ],
+            portfolioItems: [
+                { title: 'E-commerce Platform', category: 'Web Design', img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80' },
+                { title: 'Mobile App UI', category: 'UI/UX Design', img: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1674&q=80' },
+                { title: 'Brand Identity', category: 'Branding', img: 'https://images.unsplash.com/photo-1634942537034-2531766767d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80' },
+                { title: 'Dashboard Design', category: 'Web Design', img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80' },
+                { title: 'Landing Page', category: 'Web Development', img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80' },
+                { title: 'Illustration Project', category: 'Illustration', img: 'https://images.unsplash.com/photo-1583339793403-3d9b001b6008?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80' }
+            ],
+            profileImages: [
+                'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=774&q=80',
+                'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=774&q=80',
+                'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80',
+                'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?ixlib=rb-4.0.3&auto=format&fit=crop&w=1727&q=80'
+            ],
+            layouts: ['Creative', 'Modern', 'Minimalist', 'Bold', 'Professional'],
+            colors: [
+                { primary: '#3498db', secondary: '#2c3e50', accent: '#e74c3c' },
+                { primary: '#9b59b6', secondary: '#34495e', accent: '#1abc9c' },
+                { primary: '#e67e22', secondary: '#2c3e50', accent: '#3498db' },
+                { primary: '#1abc9c', secondary: '#2c3e50', accent: '#e74c3c' },
+                { primary: '#e74c3c', secondary: '#2c3e50', accent: '#3498db' }
+            ],
+            footerTexts: [
+                'Designed with creativity and code',
+                'Crafted with passion',
+                'Built to inspire',
+                'Created with purpose',
+                'Designed to make a difference'
+            ]
+        };
+        
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Function to get random item from array
+        function getRandomItem(array) {
+            return array[Math.floor(Math.random() * array.length)];
+        }
+        
+        // Function to shuffle array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        // Function to generate random portfolio items
+        function generatePortfolioItems() {
+            const portfolioGrid = document.getElementById('portfolioGrid');
+            portfolioGrid.innerHTML = '';
+            
+            // Shuffle portfolio items and take 4-6 random ones
+            const shuffledItems = shuffleArray([...data.portfolioItems]);
+            const itemCount = Math.floor(Math.random() * 3) + 4; // 4-6 items
+            
+            for (let i = 0; i < itemCount; i++) {
+                const item = shuffledItems[i];
+                const portfolioItem = document.createElement('div');
+                portfolioItem.className = 'portfolio-item';
+                portfolioItem.innerHTML = `
+                    <div class="portfolio-img">
+                        <img src="${item.img}" alt="${item.title}">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>${item.title}</h3>
+                        <p>${item.category}</p>
+                    </div>
+                `;
+                portfolioGrid.appendChild(portfolioItem);
+            }
+        }
+        
+        // Function to generate random skills
+        function generateSkills() {
+            const skillsContainer = document.getElementById('skillsContainer');
+            skillsContainer.innerHTML = '';
+            
+            const skillSet = getRandomItem(data.skills);
+            const skillCount = Math.floor(Math.random() * 3) + 4; // 4-6 skills
+            
+            for (let i = 0; i < skillCount; i++) {
+                const skill = document.createElement('span');
+                skill.className = 'skill';
+                skill.textContent = skillSet[i] || skillSet[0];
+                skillsContainer.appendChild(skill);
+            }
+        }
+        
+        // Function to apply random layout
+        function applyRandomLayout() {
+            // Random layout type
+            const layout = getRandomItem(data.layouts);
+            layoutIndicator.textContent = layout;
+            
+            // Random colors
+            const colorSet = getRandomItem(data.colors);
+            root.style.setProperty('--primary-color', colorSet.primary);
+            root.style.setProperty('--secondary-color', colorSet.secondary);
+            root.style.setProperty('--accent-color', colorSet.accent);
+            
+            // Adjust hero clip-path based on layout
+            if (layout === 'Minimalist') {
+                document.querySelector('.hero').style.clipPath = 'polygon(0 0, 100% 0, 100% 90%, 0 100%)';
+            } else if (layout === 'Bold') {
+                document.querySelector('.hero').style.clipPath = 'polygon(0 0, 100% 0, 100% 80%, 0 100%)';
+            } else {
+                document.querySelector('.hero').style.clipPath = 'polygon(0 0, 100% 0, 100% 85%, 0 100%)';
+            }
+            
+            // Adjust button style based on layout
+            const btn = document.querySelector('.btn');
+            if (layout === 'Minimalist') {
+                btn.style.borderRadius = '3px';
+                btn.style.letterSpacing = '0';
+            } else {
+                btn.style.borderRadius = '30px';
+                btn.style.letterSpacing = '1px';
+            }
+        }
+        
+        // Function to randomize all content
+        function randomizeContent() {
+            // Random text content
+            document.getElementById('heroTitle').textContent = getRandomItem(data.titles);
+            document.getElementById('heroSubtitle').textContent = getRandomItem(data.subtitles);
+            document.getElementById('heroBtn').textContent = Math.random() > 0.5 ? 'View My Work' : 'Explore Portfolio';
+            
+            document.getElementById('aboutName').textContent = getRandomItem(data.names);
+            document.getElementById('aboutText').textContent = getRandomItem(data.aboutTexts);
+            document.getElementById('aboutText2').textContent = getRandomItem(data.aboutTexts2);
+            
+            document.getElementById('footerText').textContent = getRandomItem(data.footerTexts);
+            
+            // Random profile image
+            document.getElementById('profileImage').src = getRandomItem(data.profileImages);
+            
+            // Generate random skills and portfolio items
+            generateSkills();
+            generatePortfolioItems();
+            
+            // Apply random layout
+            applyRandomLayout();
+        }
+        
+        // Initialize with random content
+        randomizeContent();
+        
+        // Event listener for randomize button
+        randomizeBtn.addEventListener('click', randomizeContent);
+        
+        // Form submission handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! In a real implementation, this would send an email.');
+            this.reset();
+        });
+        
+        // Add some interactivity to portfolio items
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.portfolio-item')) {
+                const item = e.target.closest('.portfolio-item');
+                const title = item.querySelector('h3').textContent;
+                alert(`You clicked on ${title}! This would normally open a detailed project view.`);
+            }
+        });
+    </script>
+</body>
+</html>
